@@ -1,0 +1,14 @@
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* basic utilities */
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 16px
+}
