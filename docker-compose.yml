@@ -1,0 +1,35 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_DB: cbt
+      POSTGRES_USER: cbtuser
+      POSTGRES_PASSWORD: cbtpass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    ports:
+      - "5432:5432"
+
+  web:
+    build: ./backend
+    command: sh /code/entrypoint.sh
+    volumes:
+      - ./backend:/code
+        - POSTGRES_DB=cbt
+        - POSTGRES_USER=cbtuser
+        - POSTGRES_PASSWORD=cbtpass
+        - POSTGRES_HOST=db
+        - POSTGRES_PORT=5432
+        - DEBUG=1
+        - SECRET_KEY=dev-secret
+      - DB_PASSWORD=cbtpass
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DEBUG=1
+      - SECRET_KEY=dev-secret
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

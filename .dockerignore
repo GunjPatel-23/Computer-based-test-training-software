@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.sqlite3-journal
+
+# Environments
+.venv/
+venv/
+.env
+
+# Node
+node_modules/
+.next/
+.pnp/
+.pnp.js
+*.tsbuildinfo
+
+# Build outputs
+build/
+dist/
+coverage/
+
+# IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Git
+.git/
+.gitignore
+
+# Logs
+*.log
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+
+# Media and cache
+*.tmp
+*.swp
